@@ -1,0 +1,438 @@
+/* print-documents.css — Exact PDF-fidelity Print & Preview Stylesheet */
+/* Replicates the exact visual appearance of 365 Spicery COA and Quick Product Guide PDFs */
+
+/* Font setup */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --doc-serif: 'Times New Roman', Times, 'Playfair Display', serif;
+  --doc-sans: Arial, 'Roboto', Helvetica, sans-serif;
+  --doc-border: #222222;
+  --doc-light-border: #666666;
+  --doc-blue: #0160c2;
+  --doc-text: #111111;
+}
+
+/* Document Container & Page Sizing */
+.document-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 16mm 18mm 16mm 18mm;
+  margin: 0 auto 30px auto;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  font-family: var(--doc-serif);
+  color: var(--doc-text);
+  font-size: 11pt;
+  line-height: 1.35;
+  position: relative;
+  page-break-after: always;
+}
+
+/* Page 2 explicit page break */
+.document-page.page-2 {
+  page-break-before: always;
+}
+
+/* ==========================================================
+   COA (Certificate of Analysis) Specific Styles
+   ========================================================== */
+
+.coa-doc .coa-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--doc-border);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.coa-doc .lab-brand {
+  font-family: var(--doc-sans);
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1a2a3a;
+}
+
+.coa-doc .lab-brand span {
+  font-family: var(--doc-serif);
+  font-weight: normal;
+  font-size: 15pt;
+  color: #444;
+}
+
+.coa-doc .lab-tagline {
+  font-family: var(--doc-sans);
+  font-size: 9pt;
+  font-weight: 500;
+  color: #555;
+  text-align: right;
+  letter-spacing: 0.3px;
+}
+
+.coa-doc .doc-title-main {
+  text-align: center;
+  font-family: var(--doc-serif);
+  font-size: 21pt;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 10px 0 16px 0;
+  text-transform: capitalize;
+}
+
+.coa-doc .client-info-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 10pt;
+  line-height: 1.4;
+}
+
+.coa-doc .client-left {
+  max-width: 68%;
+}
+
+.coa-doc .client-for {
+  font-weight: bold;
+  font-size: 11pt;
+  margin-bottom: 2px;
+}
+
+.coa-doc .client-company {
+  font-weight: bold;
+  font-size: 11pt;
+  display: inline-block;
+}
+
+.coa-doc .client-address {
+  color: #222;
+  margin: 2px 0 4px 0;
+}
+
+.coa-doc .client-tax-row {
+  margin-bottom: 2px;
+}
+
+.coa-doc .client-contact-row {
+  color: #222;
+}
+
+.coa-doc .client-contact-row a {
+  color: var(--doc-blue);
+  text-decoration: underline;
+}
+
+.coa-doc .client-right-date {
+  text-align: right;
+  font-size: 10.5pt;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Metadata Box Table */
+.coa-doc .sample-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 9.5pt;
+  border: 1px solid var(--doc-border);
+}
+
+.coa-doc .sample-meta-table td {
+  padding: 4px 8px;
+  border: 1px solid var(--doc-border);
+  vertical-align: middle;
+}
+
+.coa-doc .sample-meta-table td.label-cell {
+  font-weight: bold;
+  background-color: #fafafa;
+  width: 25%;
+}
+
+.coa-doc .sample-meta-table td.value-cell {
+  width: 25%;
+}
+
+.coa-doc .sample-meta-table .marking-val {
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+/* Results Tables */
+.coa-doc .coa-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  font-size: 9.5pt;
+}
+
+.coa-doc .coa-table th {
+  border: 1px solid var(--doc-border);
+  background-color: #f1f3f5;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 9pt;
+  letter-spacing: 0.5px;
+}
+
+.coa-doc .coa-table th:nth-child(1) { width: 38%; }
+.coa-doc .coa-table th:nth-child(2) { width: 34%; }
+.coa-doc .coa-table th:nth-child(3) { width: 28%; }
+
+.coa-doc .coa-table td {
+  border: 1px solid var(--doc-border);
+  padding: 4px 8px;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.coa-doc .coa-table td.col-char {
+  font-weight: 500;
+}
+
+.coa-doc .coa-table td.col-res {
+  font-weight: bold;
+}
+
+.coa-doc .coa-table td.col-method {
+  font-size: 8.5pt;
+  color: #333;
+}
+
+/* Section Header inside Table (Microbiological Analysis) */
+.coa-doc .micro-section-header {
+  font-family: var(--doc-serif);
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 12px 0 10px 0;
+  text-transform: uppercase;
+}
+
+/* End of Report and Signatures */
+.coa-doc .end-of-report {
+  text-align: center;
+  font-size: 11pt;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 25px 0 35px 0;
+}
+
+.coa-doc .signature-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.coa-doc .signature-block {
+  text-align: center;
+  width: 220px;
+}
+
+.coa-doc .signature-space {
+  height: 55px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coa-doc .signature-space img {
+  max-height: 48px;
+  opacity: 0.85;
+}
+
+.coa-doc .signatory-label {
+  border-top: 1px dashed #666;
+  padding-top: 6px;
+  font-size: 9.5pt;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.coa-doc .lab-footer-address {
+  text-align: center;
+  font-size: 8.5pt;
+  color: #555;
+  border-top: 1px solid #ddd;
+  padding-top: 8px;
+  margin-top: 25px;
+  line-height: 1.3;
+}
+
+/* ==========================================================
+   QUICK PRODUCT GUIDE Specific Styles
+   ========================================================== */
+
+.guide-doc .guide-title {
+  font-family: var(--doc-serif);
+  font-size: 22pt;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.guide-doc .guide-header-divider {
+  border-bottom: 2px solid var(--doc-border);
+  margin-bottom: 18px;
+}
+
+.guide-doc .guide-company-details {
+  font-size: 10.5pt;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.guide-doc .guide-field-row {
+  margin-bottom: 14px;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  display: flex;
+  align-items: baseline;
+}
+
+.guide-doc .guide-field-row.vertical-stack {
+  display: block;
+}
+
+.guide-doc .guide-label {
+  font-family: var(--doc-serif);
+  font-weight: bold;
+  font-size: 10.5pt;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 6px;
+  color: #111;
+}
+
+.guide-doc .guide-value {
+  color: #222;
+}
+
+.guide-doc .guide-value.product-name-val {
+  font-weight: bold;
+  font-size: 11pt;
+  letter-spacing: 0.5px;
+}
+
+.guide-doc .guide-spec-line {
+  margin-top: 3px;
+}
+
+.guide-doc .guide-spec-line span.spec-k {
+  font-weight: bold;
+}
+
+.guide-doc .nutrition-table-inline {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 9.5pt;
+  border: 1px solid #ccc;
+}
+
+.guide-doc .nutrition-table-inline td,
+.guide-doc .nutrition-table-inline th {
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.guide-doc .nutrition-table-inline th {
+  background: #f7f7f7;
+  font-weight: bold;
+  font-size: 8.5pt;
+}
+
+/* ==========================================================
+   Print @media Rules (Pixel-Perfect A4)
+   ========================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide everything on the dashboard and modal chrome */
+  .sidebar,
+  .main-viewport,
+  .modal-header-bar,
+  .editor-drawer,
+  .drawer-backdrop,
+  .toast-container,
+  .overview-modal-dialog,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure modal backdrop doesn't block print */
+  .modal-backdrop {
+    display: block !important;
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  .modal-dialog {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .modal-body-scroll {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .document-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: 297mm !important;
+    padding: 16mm 18mm !important;
+    page-break-after: always !important;
+    overflow: hidden !important;
+  }
+
+  .document-page.page-2 {
+    page-break-before: always !important;
+  }
+
+  /* Only print the active view */
+  body.view-coa-active .guide-container-print {
+    display: none !important;
+  }
+
+  body.view-guide-active .coa-container-print {
+    display: none !important;
+  }
+}
+

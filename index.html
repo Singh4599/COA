@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>365 Spicery — COA Suite</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Modern Dashboard UI Styles -->
+  <link rel="stylesheet" href="css/app.css">
+  <!-- Exact Document Print & Rendering Styles -->
+  <link rel="stylesheet" href="css/print-documents.css">
+
+  <!-- html2pdf.js for Client-Side Direct PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body class="view-coa-active">
+
+  <div class="app-container">
+    
+    <!-- ====================================================
+         SLIM SIDEBAR (240px)
+         ==================================================== -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-top">
+        <!-- Brand Header -->
+        <div class="sidebar-brand">
+          <div class="brand-badge">365</div>
+          <div class="brand-info">
+            <span class="brand-name">365 Spicery</span>
+            <span class="brand-sub">COA Suite</span>
+          </div>
+        </div>
+
+        <!-- Navigation: ONLY TWO ITEMS -->
+        <nav class="sidebar-nav">
+          <button id="navGenerateCoa" class="nav-item active" title="Generate Certificate of Analysis">
+            <span class="nav-icon">
+              <!-- Document Icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </span>
+            <span>Generate COA</span>
+          </button>
+
+          <button id="navProductOverview" class="nav-item" title="View all 1,700+ spice products">
+            <span class="nav-icon">
+              <!-- Cube/Box Icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </span>
+            <span>Product Overview</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Lower Section -->
+      <div class="sidebar-bottom">
+        <!-- Tasteful cropped spice decoration -->
+        <div class="sidebar-spice-decor-wrap">
+          <img src="assets/sidebar-spices.png" alt="Indian Spices Decoration">
+        </div>
+
+        <!-- User Profile Pill -->
+        <div class="user-profile-pill">
+          <div class="user-profile-left">
+            <div class="user-avatar">D</div>
+            <div class="user-details">
+              <span class="user-name">Dhruv</span>
+              <span class="user-role">Admin</span>
+            </div>
+          </div>
+          <span class="user-chevron">⌄</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================
+         MAIN DASHBOARD VIEWPORT
+         ==================================================== -->
+    <main class="main-viewport">
+      <div class="dashboard-center-wrapper">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <div class="hero-text-col">
+            <div class="hero-eyebrow">365 SPICERY</div>
+            <h1 class="hero-heading">COA <span class="accent-suite">Suite</span></h1>
+            <p class="hero-subtitle">
+              Search a product and generate the Certificate of Analysis or view product details.
+            </p>
+          </div>
+          <div class="hero-image-col">
+            <img src="assets/spice-hero.png" class="hero-spice-image" alt="Authentic Indian Spices Hero">
+          </div>
+        </section>
+
+        <!-- EXACTLY ONE PROMINENT PRODUCT SEARCH BAR -->
+        <section class="search-section">
+          <div class="search-bar-card">
+            <div class="search-bar-icon">
+              <!-- Magnifying Glass SVG -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              id="mainProductSearch" 
+              class="main-search-input" 
+              placeholder="Search by product name, lot no. or batch…" 
+              autocomplete="off"
+            >
+            <div class="search-bar-right">
+              <button id="searchClearBtn" class="search-clear-action" title="Clear search">&times;</button>
+              <kbd class="shortcut-kbd">⌘ K</kbd>
+            </div>
+          </div>
+
+          <!-- Floating Dropdown Suggestions -->
+          <div id="searchDropdown" class="search-dropdown-menu">
+            <div class="dropdown-header-status">
+              <span id="searchResultCountText">Suggestions</span>
+              <span>1,700+ Products</span>
+            </div>
+            <div id="searchResultsList" class="search-results-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Subtle Selected Product Indicator Below Search (Hidden by default to match reference) -->
+          <div id="selectedProductMetaStrip" class="selected-product-meta-strip" style="display: none;">
+            <span class="meta-dot"></span>
+            <span id="selectedProductNameText" class="meta-product-name">Cream & Onion Seasoning</span>
+            <span id="selectedProductJainBadge" class="jain-tag" style="display: none;">JAIN</span>
+            <span class="meta-separator">•</span>
+            <span id="selectedProductLotText" class="meta-product-lot">LOT: CS1000</span>
+            <button id="openCoaFromBannerBtn" class="btn-view-report-inline" title="Open certificate viewer">
+              <span>View Report</span>
+              <span>→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- TWO FEATURE CARDS ONLY (Responsive 2-Col Grid) -->
+        <section class="feature-cards-grid">
+          
+          <!-- CARD 1 — GENERATE COA -->
+          <div id="cardGenerateCoa" class="feature-card card-coa" title="Click to generate Certificate of Analysis">
+            <div class="card-inner-content">
+              <div class="card-header-row">
+                <div class="card-badge-icon badge-coa">
+                  <!-- Document SVG -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <div class="card-circle-arrow-btn">
+                  <span>→</span>
+                </div>
+              </div>
+
+              <div class="card-text-block">
+                <h2 class="card-title">Generate COA</h2>
+                <p class="card-subtitle">Search a product and generate the Certificate of Analysis.</p>
+              </div>
+            </div>
+
+            <!-- Floating Certificate Illustration in Bottom Right -->
+            <div class="card-art-container coa-art-box">
+              <img src="assets/coa-illustration.png" alt="Certificate of Analysis Illustration">
+            </div>
+          </div>
+
+          <!-- CARD 2 — PRODUCT OVERVIEW -->
+          <div id="cardProductOverview" class="feature-card card-overview" title="Click to view all 1,700+ spice products">
+            <div class="card-inner-content">
+              <div class="card-header-row">
+                <div class="card-badge-icon badge-overview">
+                  <!-- Cube SVG -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                </div>
+                <div class="card-circle-arrow-btn">
+                  <span>→</span>
+                </div>
+              </div>
+
+              <div class="card-text-block">
+                <h2 class="card-title">Product Overview</h2>
+                <p class="card-subtitle">View and manage all products (1,700+ spices).</p>
+              </div>
+            </div>
+
+            <!-- Spices Illustration in Bottom Right -->
+            <div class="card-art-container overview-art-box">
+              <img src="assets/product-spices.png" alt="Spice Assortment Illustration">
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ====================================================
+       CRITICAL: COA REPORT MODAL OVERLAY
+       ==================================================== -->
+  <div id="coaReportModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      
+      <!-- Modal Header Toolbar -->
+      <div class="modal-header-bar no-print">
+        
+        <!-- Left: Product Identity & Badges -->
+        <div class="modal-title-col">
+          <h2 class="modal-product-title" id="modalProductName">Cream & Onion Seasoning</h2>
+          <div class="modal-product-meta-row">
+            <span class="meta-pill-category" id="modalProductCategory">Seasoning</span>
+            <span class="meta-pill-lot" id="modalProductLot">LOT: CS1000</span>
+            <div id="modalGeminiKeyPill" class="meta-pill-ai" title="Click to rotate Gemini AI key">
+              <span class="pulse-dot"></span>
+              <span id="modalKeyLabel">Gemini AI Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Sleek Document Segmented Switcher (Only 2 clean views) -->
+        <div class="modal-segmented-switcher">
+          <button id="modalTabCoa" class="segment-btn active" data-view="coa" title="View Certificate of Analysis (COA)">
+            <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Analysis Report (COA)</span>
+          </button>
+          <button id="modalTabGuide" class="segment-btn" data-view="guide" title="View Quick Product Guide">
+            <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            <span>Product Guide</span>
+          </button>
+          <!-- Hidden fallback for legacy dual view if referenced -->
+          <button id="modalTabDual" style="display: none;" data-view="dual"></button>
+        </div>
+
+        <!-- Right: Modern Action Buttons -->
+        <div class="modal-actions-toolbar">
+          <button id="modalAiEnhanceBtn" class="action-btn btn-ai" title="Generate specialized parameters with Gemini AI">
+            <span id="modalAiIcon" class="ai-sparkle">✨</span>
+            <span id="modalAiText">AI Regenerate</span>
+          </button>
+
+          <button id="modalEditDetailsBtn" class="action-btn btn-secondary" title="Edit lot, dates, quantities & test results">
+            <svg class="act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>Edit</span>
+          </button>
+
+          <button id="modalPrintBtn" class="action-btn btn-secondary" title="Direct browser A4 print">
+            <svg class="act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print</span>
+          </button>
+
+          <button id="modalDownloadPdfBtn" class="action-btn btn-primary" title="Download vector PDF file">
+            <svg class="act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download PDF</span>
+          </button>
+
+          <button id="modalCloseBtn" class="btn-close-modal" title="Close report viewer" aria-label="Close">&times;</button>
+        </div>
+
+      </div>
+
+      <!-- Scrollable Modal Body: EXACT RCA DOCUMENT PRESERVED -->
+      <div class="modal-body-scroll" id="modalReportScrollBody">
+        
+        <!-- ==============================================
+             1. CERTIFICATE OF ANALYSIS (COA) CONTAINER
+             ============================================== -->
+        <div id="coaDocumentContainer" class="coa-container-print">
+          
+          <!-- COA PAGE 1 -->
+          <div class="document-page coa-doc page-1" id="coaPage1">
+            <!-- Header Bar -->
+            <div class="coa-header-bar">
+              <div class="lab-brand">
+                RCA <span>Laboratories</span>
+              </div>
+              <div class="lab-tagline">
+                Full Service Laboratory | Established 1989
+              </div>
+            </div>
+
+            <!-- Title -->
+            <div class="doc-title-main">Analysis Report</div>
+
+            <!-- Client & Report Meta Block -->
+            <div class="client-info-block">
+              <div class="client-left">
+                <div class="client-for">For,</div>
+                <div class="client-company">LV SPICES</div>
+                <div class="client-address">
+                  11 Marine House, 93 Dr. Maheshwari Road, Dongri Umerkhadi, Mumbai 400009, Maharashtra, India.
+                </div>
+                <div class="client-tax-row">
+                  <strong>GSTIN:</strong> 27AAJFL7863K1ZM &nbsp;&nbsp;|&nbsp;&nbsp; <strong>FSSAI:</strong> 11521001000697
+                </div>
+                <div class="client-contact-row">
+                  <a href="mailto:365@365spicery.com">365@365spicery.com</a> &nbsp;|&nbsp; +91 9821162562
+                </div>
+              </div>
+
+              <div class="client-right-date">
+                Print Date: <span id="coaPrintDate">01 / 10 / 2026</span>
+              </div>
+            </div>
+
+            <!-- Sample Metadata Grid -->
+            <table class="sample-meta-table">
+              <tr>
+                <td class="label-cell">Description of Sample:</td>
+                <td class="value-cell" style="font-weight: bold;" id="coaSampleName">CREAM & ONION SEASONING</td>
+                <td class="label-cell">Date of Starting of Test:</td>
+                <td class="value-cell" id="coaStartDate">30 / 09 / 2026</td>
+              </tr>
+              <tr>
+                <td class="label-cell">Lot No.:</td>
+                <td class="value-cell" style="font-weight: bold; font-family: monospace;" id="coaLotNo">C&OS1000</td>
+                <td class="label-cell">Date of Completion of Test:</td>
+                <td class="value-cell" id="coaCompletionDate">01 / 10 / 2026</td>
+              </tr>
+              <tr>
+                <td class="label-cell">Sample Qty.:</td>
+                <td class="value-cell" id="coaSampleQty">250 GM</td>
+                <td class="label-cell">Sample Condition:</td>
+                <td class="value-cell" id="coaSampleCondition">Satisfactory</td>
+              </tr>
+              <tr>
+                <td class="label-cell">Mfg. Date:</td>
+                <td class="value-cell" id="coaMfgDate">30 / 09 / 2026</td>
+                <td class="label-cell">Best Before Date:</td>
+                <td class="value-cell" id="coaBestBeforeDate">29 / 09 / 2027</td>
+              </tr>
+              <tr>
+                <td class="label-cell">Packing Mode:</td>
+                <td class="value-cell" id="coaPackingMode">Metalized Pouch</td>
+                <td class="label-cell">Marking:</td>
+                <td class="value-cell marking-val" id="coaMarking">365 SPICERY CREAM & ONION SEASONING</td>
+              </tr>
+            </table>
+
+            <!-- Table 1: Characteristics -->
+            <table class="coa-table" id="coaCharTable">
+              <thead>
+                <tr>
+                  <th>CHARACTERISTICS</th>
+                  <th>RESULT</th>
+                  <th>TEST METHOD</th>
+                </tr>
+              </thead>
+              <tbody id="coaCharTableBody">
+                <!-- Dynamically populated rows 1-11 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- COA PAGE 2 -->
+          <div class="document-page coa-doc page-2" id="coaPage2">
+            <!-- Page 2 Table: Continuation + Microbiological Analysis -->
+            <div class="micro-section-header">MICROBIOLOGICAL ANALYSIS</div>
+
+            <table class="coa-table" id="coaMicroTable">
+              <thead>
+                <tr>
+                  <th>TEST PARAMETERS</th>
+                  <th>RESULT</th>
+                  <th>TEST METHOD</th>
+                </tr>
+              </thead>
+              <tbody id="coaMicroTableBody">
+                <!-- Dynamically populated microbiological rows -->
+              </tbody>
+            </table>
+
+            <!-- End of Report -->
+            <div class="end-of-report">*** END OF REPORT ***</div>
+
+            <!-- Authorised Signatory Block -->
+            <div class="signature-area">
+              <div class="signature-block">
+                <div class="signature-space">
+                  <!-- Clean signature mark/stamp -->
+                  <svg width="140" height="42" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 28 C 30 10, 45 35, 65 18 C 80 5, 95 38, 115 15 C 122 8, 130 22, 135 25" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M40 32 C 60 30, 90 28, 120 31" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="signatory-label">AUTHORISED SIGNATORY</div>
+              </div>
+            </div>
+
+            <!-- Lab Footer Address -->
+            <div class="lab-footer-address">
+              522, Milan Industrial, Near Cotton Green, Abhayudaya Nagar, Mumbai 400033, Maharashtra, India
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==============================================
+             2. QUICK PRODUCT GUIDE CONTAINER
+             ============================================== -->
+        <div id="guideDocumentContainer" class="guide-container-print" style="display: none;">
+          <div class="document-page guide-doc" id="guidePage">
+            <!-- Title -->
+            <div class="guide-title">QUICK PRODUCT GUIDE</div>
+
+            <!-- Company Meta Details -->
+            <div class="guide-company-details">
+              <div style="font-weight: bold;">For, LV SPICES</div>
+              <div>11 Marine House, 93 Dr. Maheshwari Road, Dongri Umerkhadi, Mumbai 400009, Maharashtra, India.</div>
+              <div>GSTIN: 27AAJFL7863K1ZM &nbsp;|&nbsp; FSSAI: 11521001000697</div>
+              <div><a href="mailto:365@365spicery.com" style="color:#0160c2; text-decoration: underline;">365@365spicery.com</a></div>
+            </div>
+
+            <div class="guide-header-divider"></div>
+
+            <!-- Product Guide Fields -->
+            <div class="guide-field-row">
+              <span class="guide-label">PRODUCT NAME :</span>
+              <span class="guide-value product-name-val" id="guideProductName">JAIN PAV BHAJI MASALA</span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">PRODUCT SHORT DESCRIPTION :</span>
+              <span class="guide-value" id="guideShortDesc">
+                Aromatic Jain Pav Bhaji Masala (No Onion No Garlic) for authentic Mumbai-style Pav Bhaji with a rich, tangy and spicy flavour.
+              </span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">FLAVOUR PROFILE :</span>
+              <span class="guide-value" id="guideFlavourProfile">
+                Rich, tangy, mildly spicy and aromatic with authentic Mumbai-style flavour.
+              </span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">HOW TO USE :</span>
+              <span class="guide-value" id="guideHowToUse">
+                Add 1 - 2 teaspoons to mashed vegetables while cooking. Mix well and simmer for a flavourful Jain Pav Bhaji.
+              </span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">SPECIFICATION :</span>
+              <div class="guide-value guide-spec-line">
+                <span class="spec-k">Product Type:</span> <span id="guideSpecType">Blended Spice Mix</span> &nbsp;|&nbsp; 
+                <span class="spec-k">Texture:</span> <span id="guideSpecTexture">Fine Powder</span>
+              </div>
+              <div class="guide-value guide-spec-line">
+                <span class="spec-k">Taste:</span> <span id="guideSpecTaste">Tangy & Spicy</span> &nbsp;|&nbsp; 
+                <span class="spec-k">Dietary:</span> <span id="guideSpecDietary">Jain (No Onion No Garlic)</span>
+              </div>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">ALLERGEN ADVICE :</span>
+              <span class="guide-value" id="guideAllergenAdvice">
+                Contains spices. Check the ingredient list for specific allergens. Cross-contamination may occur during manufacturing.
+              </span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">NUTRITION INFORMATION :</span>
+              <div class="guide-value" id="guideNutritionSummary" style="margin-bottom: 6px;">
+                (Approx. per 100 g): Energy, protein, carbohydrates, total sugars, added sugars, total fat, saturated fat, trans fat, and sodium.
+              </div>
+              <!-- Detailed 100g table -->
+              <table class="nutrition-table-inline">
+                <thead>
+                  <tr>
+                    <th>Energy</th>
+                    <th>Protein</th>
+                    <th>Carbs</th>
+                    <th>Total Sugar</th>
+                    <th>Fat</th>
+                    <th>Sodium</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="nutEnergy">350 kcal</td>
+                    <td id="nutProtein">8.5g</td>
+                    <td id="nutCarbs">62g</td>
+                    <td id="nutSugar">0g</td>
+                    <td id="nutFat">5.2g</td>
+                    <td id="nutSodium">450mg</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="guide-field-row">
+              <span class="guide-label">SHELF LIFE :</span>
+              <span class="guide-value" style="font-weight: bold;" id="guideShelfLife">12 MONTHS FROM MANUFACTURING</span>
+            </div>
+
+            <div class="guide-field-row vertical-stack">
+              <span class="guide-label">STORAGE CONDITIONS :</span>
+              <span class="guide-value" id="guideStorageConditions">
+                Store in a cool, dry place away from direct sunlight and moisture. Keep the pack tightly sealed after use.
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PRODUCT OVERVIEW MODAL (All 1,767 Spices Table)
+       ==================================================== -->
+  <div id="productOverviewModal" class="modal-backdrop">
+    <div class="modal-dialog overview-modal-dialog">
+      <div class="overview-header">
+        <div class="overview-header-left">
+          <h2>Product Overview</h2>
+          <p>Browse, search, and generate COA for all 1,767 products in the 365 Spicery catalog.</p>
+        </div>
+        <button id="overviewCloseBtn" class="modal-close-btn" title="Close overview">&times;</button>
+      </div>
+
+      <!-- Search & Filters in Overview Modal -->
+      <div class="overview-filter-bar">
+        <div class="overview-search-box">
+          <span class="overview-search-icon">🔍</span>
+          <input type="text" id="overviewSearchInput" class="overview-search-input" placeholder="Filter by product name or ingredient...">
+        </div>
+        <select id="overviewCategorySelect" class="overview-cat-select">
+          <option value="ALL">All Categories</option>
+        </select>
+        <button id="overviewJainBtn" class="overview-jain-btn">
+          🌿 Jain Only
+        </button>
+      </div>
+
+      <!-- Scrollable Product Catalog Table -->
+      <div class="overview-table-wrap">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th style="width: 38%;">Product Name</th>
+              <th style="width: 22%;">Category</th>
+              <th style="width: 14%;">1 Kg Price</th>
+              <th style="width: 14%;">Lot No.</th>
+              <th style="width: 12%; text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="overviewTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       QUICK EDIT PARAMETERS DRAWER
+       ==================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="editorDrawer" class="editor-drawer no-print">
+    <div class="drawer-header">
+      <h2>Edit Specifications</h2>
+      <button id="drawerCloseBtn" class="drawer-close-btn">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="form-group">
+        <label>Lot Number</label>
+        <input type="text" id="editLotNumber" class="form-control">
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Mfg Date (DD / MM / YYYY)</label>
+          <input type="text" id="editMfgDate" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Best Before Date</label>
+          <input type="text" id="editBestBeforeDate" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Test Start Date</label>
+          <input type="text" id="editStartDate" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Test Completion Date</label>
+          <input type="text" id="editCompletionDate" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Sample Quantity</label>
+          <input type="text" id="editSampleQty" class="form-control" value="250 GM">
+        </div>
+        <div class="form-group">
+          <label>Packing Mode</label>
+          <input type="text" id="editPackingMode" class="form-control" value="Metalized Pouch">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Color Specification</label>
+        <input type="text" id="editColorValue" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Smell / Aroma Note</label>
+        <input type="text" id="editSmellValue" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Taste Description</label>
+        <input type="text" id="editTasteValue" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Product Short Description (Guide)</label>
+        <textarea id="editShortDesc" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Flavour Profile (Guide)</label>
+        <textarea id="editFlavourProfile" class="form-control" rows="2"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>How to Use (Guide)</label>
+        <textarea id="editHowToUse" class="form-control" rows="3"></textarea>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="saveDrawerBtn" class="tb-btn tb-btn-download" style="flex: 1; justify-content: center;">Save & Update View</button>
+      <button id="resetDrawerBtn" class="tb-btn tb-btn-edit">Reset</button>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <!-- Scripts -->
+  <script src="js/products-data.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
