@@ -129,6 +129,7 @@ const DOM = {
   editColorValue: document.getElementById('editColorValue'),
   editSmellValue: document.getElementById('editSmellValue'),
   editTasteValue: document.getElementById('editTasteValue'),
+  editSodium: document.getElementById('editSodium'),
   editShortDesc: document.getElementById('editShortDesc'),
   editFlavourProfile: document.getElementById('editFlavourProfile'),
   editHowToUse: document.getElementById('editHowToUse'),
@@ -664,6 +665,11 @@ function openDrawer() {
   const tasteRow = s.characteristics.find(r => r.name === 'Taste');
   DOM.editTasteValue.value = tasteRow ? tasteRow.result.replace('CHARACTERISTIC ', '') : '';
 
+  const sodiumRow = s.characteristics.find(r => r.name.toLowerCase().includes('sodium'));
+  if (DOM.editSodium) {
+    DOM.editSodium.value = sodiumRow ? sodiumRow.result : (s.nutrition && s.nutrition.sodium ? s.nutrition.sodium : '');
+  }
+
   DOM.editShortDesc.value = s.shortDescription;
   DOM.editFlavourProfile.value = s.flavourProfile;
   DOM.editHowToUse.value = s.howToUse;
@@ -708,6 +714,16 @@ function saveDrawerData() {
 
   const tasteRow = s.characteristics.find(r => r.name === 'Taste');
   if (tasteRow) tasteRow.result = 'CHARACTERISTIC ' + DOM.editTasteValue.value.trim();
+
+  if (DOM.editSodium) {
+    const newSodium = DOM.editSodium.value.trim();
+    if (newSodium) {
+      const sodiumRow = s.characteristics.find(r => r.name.toLowerCase().includes('sodium'));
+      if (sodiumRow) sodiumRow.result = newSodium;
+      const shortSodium = newSodium.replace(/\s*\([^)]*\)\s*/g, '').trim();
+      if (s.nutrition) s.nutrition.sodium = shortSodium || newSodium;
+    }
+  }
 
   s.shortDescription = DOM.editShortDesc.value.trim();
   s.flavourProfile = DOM.editFlavourProfile.value.trim();

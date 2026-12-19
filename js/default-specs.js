@@ -53,6 +53,7 @@ export function generateDefaultSpecs(product, options = {}) {
   let shortDesc = '';
   let flavourProfile = '';
   let howToUse = '';
+  let customAllergen = '';
 
   // 1. TURMERIC / HALDI
   if (lowerName.includes('turmeric') || lowerName.includes('haldi')) {
@@ -288,6 +289,25 @@ export function generateDefaultSpecs(product, options = {}) {
     shortDesc = `Ready-to-use wet-ground marinade prepared under strict hygiene to deliver restaurant-quality glaze and deep penetration.`;
     howToUse = 'Coat paneer, vegetables, or soya chaap generously with 2-3 tablespoons; rest 20 minutes before grilling or pan-searing.';
   }
+  // 13b. BUTTER FLAVOR / DAIRY FLAVOURING POWDER
+  else if (lowerName.includes('butter flavor') || lowerName.includes('butter flavour')) {
+    colorValue = 'CHARACTERISTIC Creamy Pale Yellow to Off-White';
+    smellValue = 'CHARACTERISTIC Rich Cultured Fresh Creamery Butter Aroma';
+    tasteValue = 'CHARACTERISTIC Smooth Creamy Buttery Dairy Flavour with clean mouthfeel';
+    texture = 'Free Flowing Fine Uniform Powder';
+    particleSize = '95 % Passes Through USS #40 - 425 micron';
+    productType = 'Food Grade Dairy Flavouring Powder';
+    packingMode = 'Food Grade Metalized Foil Pouch';
+    volatileOil = '0.65 %';
+    extraneousMatter = '0.05 %';
+    totalAsh = '3.80 %';
+    acidInsolubleAsh = '0.20 %';
+    moisture = '3.50 %';
+    flavourProfile = 'Authentic sweet creamery butter warmth with cultured dairy richness, smooth lactone notes, and a clean lingering buttery finish.';
+    shortDesc = `Spray-dried food-grade ${pName} formulated with cultured butter solids and natural aromatic compounds to deliver consistent melted-butter richness for snacks, bakery, and culinary applications.`;
+    howToUse = 'Add 0.5% to 2% (1–2 teaspoons per 500g) into warm popcorn, roasted makhanas, crisps, bakery mixes, or simmering sauces.';
+    customAllergen = 'Contains Milk & Dairy Solids. Manufactured in a facility that also processes spices, mustard and seeds.';
+  }
   // 14. DEFAULT SPECIFIC CULINARY FALLBACK
   else {
     colorValue = 'CHARACTERISTIC Brownish Yellow to Ochre';
@@ -343,7 +363,7 @@ export function generateDefaultSpecs(product, options = {}) {
 
     // Physical & Chemical Lab Characteristics (Page 1 Table)
     characteristics: [
-      { name: 'Particle Size', result: particleSize, method: 'BY SIEVE (USS #35 - 500 micron)' },
+      { name: 'Particle Size', result: particleSize, method: particleSize.includes('#40') ? 'BY SIEVE (USS #40 - 425 micron)' : 'BY SIEVE (USS #35 - 500 micron)' },
       { name: 'Color Value', result: colorValue, method: 'ASTA, Method no.20.1,1997' },
       { name: 'Smell', result: smellValue, method: 'Organoleptic' },
       { name: 'Consistency', result: texture, method: 'Visual' },
@@ -353,7 +373,14 @@ export function generateDefaultSpecs(product, options = {}) {
       { name: 'Extraneous matter %', result: extraneousMatter, method: 'ASTA Cleanliness Specification : 1999' },
       { name: 'Total Ash on dry basis %', result: totalAsh, method: 'IS 1797 : 2017' },
       { name: 'Ash insoluble in dilute HCl on dry basis %', result: acidInsolubleAsh, method: 'IS 1797 : 2017' },
-      { name: 'Moisture %', result: moisture, method: 'IS 1797 : 2017' }
+      { name: 'Moisture %', result: moisture, method: 'IS 1797 : 2017' },
+      ...((product.includeSodiumInCoa || lowerName.includes('butter flavor') || lowerName.includes('butter flavour'))
+        ? [{
+            name: 'Sodium Content (per 100g)',
+            result: `${product.sodium || '1200 mg'}${product.sodiumPercent ? ` (${product.sodiumPercent})` : ''}`,
+            method: 'AOAC 985.35 / Flame Photometry'
+          }]
+        : [])
     ],
 
     // Microbiological Analysis Table (Page 2)
@@ -379,7 +406,7 @@ export function generateDefaultSpecs(product, options = {}) {
       taste: tasteValue.replace('CHARACTERISTIC ', ''),
       dietary: dietaryNote
     },
-    allergenAdvice: 'Manufactured in a facility that processes spices, mustard and seeds. Cross-contamination may occur.',
+    allergenAdvice: customAllergen || 'Manufactured in a facility that processes spices, mustard and seeds. Cross-contamination may occur.',
     storageConditions: 'Store in an airtight container in a cool, dry place away from direct sunlight, moisture, and pests.',
     
     // Nutrition breakdown (from CSV or realistic default)

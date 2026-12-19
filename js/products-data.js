@@ -44125,6 +44125,33 @@ var SPICERY_PRODUCTS = [
       "Sprinkle over salads or stir-fries.",
       "Use as a garnish for Indian breads or sweets."
     ]
+  },
+  {
+    "id": 1768,
+    "name": "Butter Flavor",
+    "category": "Seasoning",
+    "price1kg": 740,
+    "isJain": false,
+    "lotPrefix": "BF1000",
+    "includeSodiumInCoa": true,
+    "ingredients": "Maltodextrin, Cultured Dairy Butter Solids, Milk Solids, Natural Butter Flavouring Substances, Fine Salt, Silicon Dioxide (INS 551), Natural Annatto & Turmeric Extract",
+    "energy": "445 kcal",
+    "protein": "4.5g",
+    "carbs": "68.0g",
+    "total_sugar": "6.5 g",
+    "added_sugar": "0.0 g",
+    "fat": "17.5g",
+    "saturated_fat": "10.8 g",
+    "trans_fat": "0.0 g",
+    "cholesterol": "18.0 mg",
+    "dietary_fibre": "0.0 g",
+    "sodium": "1200 mg",
+    "sodiumPercent": "1.20 % w/w",
+    "recipe": [
+      "Blend 1 to 2 teaspoons (0.5% to 2% by weight) into freshly popped popcorn, potato crisps, or roasted makhanas while warm.",
+      "Whisk into savoury sauces, gravies, bread batters, mashed potatoes, or cream spreads for rich melted creamery butter aroma.",
+      "Use directly in dry seasoning formulations or bakery premixes; store tightly sealed in a cool dry place."
+    ]
   }
 ];
 
