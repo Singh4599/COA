@@ -997,6 +997,9 @@ body {
   background: #E2E8F0;
   color: var(--navy);
 }
+
+.modal-close-btn {
+  width: 32px;
   height: 32px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-card);
@@ -1256,10 +1259,19 @@ body {
 }
 
 .drawer-footer {
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-top: 1px solid var(--border-card);
+  background: #FAF9F6;
   display: flex;
+  align-items: center;
   gap: 10px;
+}
+
+.drawer-footer .action-btn {
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 8px;
+  justify-content: center;
 }
 
 .drawer-backdrop {

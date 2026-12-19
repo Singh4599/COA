@@ -406,10 +406,13 @@
             <div class="signature-area">
               <div class="signature-block">
                 <div class="signature-space">
-                  <!-- Clean signature mark/stamp -->
-                  <svg width="140" height="42" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 28 C 30 10, 45 35, 65 18 C 80 5, 95 38, 115 15 C 122 8, 130 22, 135 25" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" fill="none"/>
-                    <path d="M40 32 C 60 30, 90 28, 120 31" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Authorised signatory handwritten signature (Vishal) -->
+                  <svg width="190" height="62" viewBox="0 0 230 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vishal signature">
+                    <path d="M 14 28 C 19 18, 28 16, 31 23 C 34 32, 35 45, 39 51 C 41 54, 44 50, 49 41 C 57 25, 67 12, 74 9 C 76 8, 74 15, 68 23 C 62 32, 62 41, 68 41" stroke="#183884" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 30 22 C 33 31, 35 44, 39 51" stroke="#132D6B" stroke-width="2.55" stroke-linecap="round"/>
+                    <path d="M 68 41 C 72 40, 76 34, 78 29 C 79 27, 78 37, 81 40 C 83 42, 87 37, 90 32 C 92 28, 96 28, 96 31 C 96 35, 92 40, 88 40 C 92 41, 97 38, 102 33 C 109 25, 117 14, 121 9 C 123 7, 119 7, 115 13 C 110 21, 107 34, 108 40 C 109 42, 115 30, 121 29 C 125 29, 123 39, 127 40 C 131 41, 136 30, 142 28 C 146 27, 147 32, 142 36 C 138 40, 134 39, 136 34 C 138 29, 145 28, 146 33 C 146 38, 147 40, 151 38 C 158 35, 168 19, 174 10 C 176 6, 172 6, 168 13 C 163 22, 160 34, 163 39 C 165 42, 173 37, 184 31" stroke="#183884" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 79 20 C 80 19.5, 81.5 19.5, 81.5 21" stroke="#152E69" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M 30 57 C 76 51, 136 46, 198 42 C 186 44, 162 48, 136 52" stroke="#183884" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
                   </svg>
                 </div>
                 <div class="signatory-label">AUTHORISED SIGNATORY</div>
@@ -597,6 +600,11 @@
 
     <div class="drawer-body">
       <div class="form-group">
+        <label for="editProductName">Product Name</label>
+        <input type="text" id="editProductName" class="form-control" placeholder="Enter product name">
+      </div>
+
+      <div class="form-group">
         <label>Lot Number</label>
         <input type="text" id="editLotNumber" class="form-control">
       </div>
@@ -666,8 +674,8 @@
     </div>
 
     <div class="drawer-footer">
-      <button id="saveDrawerBtn" class="tb-btn tb-btn-download" style="flex: 1; justify-content: center;">Save & Update View</button>
-      <button id="resetDrawerBtn" class="tb-btn tb-btn-edit">Reset</button>
+      <button id="saveDrawerBtn" class="action-btn btn-primary" style="flex: 1; justify-content: center;">Save &amp; Update View</button>
+      <button id="resetDrawerBtn" class="action-btn btn-secondary">Reset</button>
     </div>
   </aside>
 

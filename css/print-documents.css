@@ -17,7 +17,7 @@
 .document-page {
   width: 210mm;
   min-height: 297mm;
-  padding: 16mm 18mm 16mm 18mm;
+  padding: 14mm 16mm 14mm 16mm;
   margin: 0 auto 30px auto;
   background: #ffffff;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
@@ -27,12 +27,16 @@
   font-size: 11pt;
   line-height: 1.35;
   position: relative;
-  page-break-after: always;
 }
 
-/* Page 2 explicit page break */
-.document-page.page-2 {
-  page-break-before: always;
+/* Break only between pages, never after the last page */
+.coa-container-print .document-page:not(:last-child) {
+  page-break-after: always;
+  break-after: page;
+}
+
+.document-page:last-child {
+  margin-bottom: 0;
 }
 
 /* ==========================================================
@@ -238,16 +242,17 @@
 }
 
 .coa-doc .signature-space {
-  height: 55px;
+  height: 62px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.coa-doc .signature-space img {
-  max-height: 48px;
-  opacity: 0.85;
+.coa-doc .signature-space img,
+.coa-doc .signature-space svg {
+  max-height: 58px;
+  opacity: 0.92;
 }
 
 .coa-doc .signatory-label {
@@ -366,38 +371,57 @@
   }
 
   html, body {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
     background: #ffffff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Hide everything on the dashboard and modal chrome */
+  /* Hide dashboard shell, closed modals, overview modal, and UI chrome */
+  .app-container,
   .sidebar,
   .main-viewport,
   .modal-header-bar,
   .editor-drawer,
   .drawer-backdrop,
   .toast-container,
+  .modal-backdrop:not(.open),
+  #productOverviewModal,
   .overview-modal-dialog,
   .no-print {
     display: none !important;
   }
 
-  /* Ensure modal backdrop doesn't block print */
-  .modal-backdrop {
+  /* Render only the open report modal full-width in normal document flow */
+  .modal-backdrop.open {
     display: block !important;
     position: static !important;
+    inset: auto !important;
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: transparent !important;
     backdrop-filter: none !important;
-    padding: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
   }
 
   .modal-dialog {
     display: block !important;
-    max-width: 100% !important;
+    width: 210mm !important;
+    max-width: none !important;
     height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -405,34 +429,71 @@
   }
 
   .modal-body-scroll {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
-    display: block !important;
+  }
+
+  .coa-container-print,
+  .guide-container-print {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .document-page {
     box-shadow: none !important;
     margin: 0 !important;
     width: 210mm !important;
-    min-height: 297mm !important;
-    height: 297mm !important;
-    padding: 16mm 18mm !important;
-    page-break-after: always !important;
-    overflow: hidden !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14mm 16mm !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    transform: none !important;
   }
 
-  .document-page.page-2 {
-    page-break-before: always !important;
+  .coa-doc tr,
+  .guide-doc .guide-field-row {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Strict single break between pages only (never after the last page) */
+  body.view-coa-active .coa-container-print .document-page:not(:last-child),
+  body.view-dual-active .coa-container-print .document-page {
+    page-break-after: always !important;
+    break-after: page !important;
   }
 
   /* Only print the active view */
+  body.view-coa-active .coa-container-print {
+    display: block !important;
+  }
   body.view-coa-active .guide-container-print {
     display: none !important;
   }
 
+  body.view-guide-active .guide-container-print {
+    display: block !important;
+  }
   body.view-guide-active .coa-container-print {
     display: none !important;
+  }
+
+  body.view-dual-active .coa-container-print,
+  body.view-dual-active .guide-container-print {
+    display: block !important;
   }
 }
 

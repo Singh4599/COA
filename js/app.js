@@ -118,6 +118,7 @@ const DOM = {
   drawerCloseBtn: document.getElementById('drawerCloseBtn'),
   saveDrawerBtn: document.getElementById('saveDrawerBtn'),
   resetDrawerBtn: document.getElementById('resetDrawerBtn'),
+  editProductName: document.getElementById('editProductName'),
   editLotNumber: document.getElementById('editLotNumber'),
   editMfgDate: document.getElementById('editMfgDate'),
   editBestBeforeDate: document.getElementById('editBestBeforeDate'),
@@ -645,6 +646,7 @@ function openDrawer() {
   const s = state.activeSpecs;
   if (!s) return;
 
+  DOM.editProductName.value = s.cleanProductName || s.productName || '';
   DOM.editLotNumber.value = s.lotNumber;
   DOM.editMfgDate.value = s.mfgDate;
   DOM.editBestBeforeDate.value = s.bestBeforeDate;
@@ -679,7 +681,18 @@ function saveDrawerData() {
   const s = state.activeSpecs;
   if (!s) return;
 
+  const newProductName = DOM.editProductName.value.trim();
+  if (newProductName) {
+    s.cleanProductName = newProductName;
+    s.productName = newProductName.toUpperCase();
+    s.marking = `365 SPICERY ${newProductName.toUpperCase()}`;
+    DOM.modalProductName.textContent = newProductName;
+    if (DOM.selectedProductNameText) DOM.selectedProductNameText.textContent = newProductName;
+  }
+
   s.lotNumber = DOM.editLotNumber.value.trim();
+  DOM.modalProductLot.textContent = `LOT: ${s.lotNumber}`;
+  if (DOM.selectedProductLotText) DOM.selectedProductLotText.textContent = `LOT: ${s.lotNumber}`;
   s.mfgDate = DOM.editMfgDate.value.trim();
   s.bestBeforeDate = DOM.editBestBeforeDate.value.trim();
   s.startDate = DOM.editStartDate.value.trim();
@@ -710,37 +723,130 @@ function saveDrawerData() {
 // DOWNLOAD PDF & PRINT
 // ==========================================================
 async function downloadDocumentPdf() {
-  const pName = (state.selectedProduct ? state.selectedProduct.name : 'Document').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const rawName = (state.activeSpecs && (state.activeSpecs.cleanProductName || state.activeSpecs.productName))
+    || (state.selectedProduct ? state.selectedProduct.name : 'Document');
+  const pName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'Document';
   const view = state.activeView;
-  let targetElement;
+  let pageElements = [];
   let filename = '';
 
   if (view === 'guide') {
-    targetElement = document.getElementById('guidePage');
+    pageElements = [document.getElementById('guidePage')].filter(Boolean);
     filename = `365_Spicery_${pName}_Product_Guide.pdf`;
+  } else if (view === 'dual') {
+    pageElements = [
+      document.getElementById('coaPage1'),
+      document.getElementById('coaPage2'),
+      document.getElementById('guidePage')
+    ].filter(Boolean);
+    filename = `365_Spicery_${pName}_COA_and_Guide.pdf`;
   } else {
-    // COA (both pages)
-    targetElement = DOM.coaContainer;
+    pageElements = [
+      document.getElementById('coaPage1'),
+      document.getElementById('coaPage2')
+    ].filter(Boolean);
     filename = `365_Spicery_${pName}_COA.pdf`;
   }
 
+  if (pageElements.length === 0) return;
+
   showToast('Generating high-resolution PDF download...', 'info', 2500);
 
-  const opt = {
-    margin: [0, 0, 0, 0],
-    filename: filename,
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, logging: false },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-  };
+  if (!window.html2pdf) {
+    window.print();
+    return;
+  }
 
   try {
-    if (window.html2pdf) {
-      await window.html2pdf().set(opt).from(targetElement).save();
-      showToast(`✅ Saved ${filename}!`, 'success', 3500);
-    } else {
-      window.print();
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
     }
+
+    let pdf = null;
+
+    // Render each .document-page independently onto exactly one A4 PDF page
+    // using html2pdf's internal container placement (without width/windowWidth
+    // overrides, which shift capture coordinates inside wide browser viewports).
+    for (let i = 0; i < pageElements.length; i++) {
+      const clone = pageElements[i].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.width = '210mm';
+      clone.style.maxWidth = 'none';
+      clone.style.minHeight = '297mm';
+      clone.style.height = 'auto';
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.overflow = 'visible';
+      clone.style.transform = 'none';
+      clone.style.pageBreakBefore = 'auto';
+      clone.style.pageBreakAfter = 'auto';
+      clone.style.breakBefore = 'auto';
+      clone.style.breakAfter = 'auto';
+
+      const canvas = await window.html2pdf()
+        .set({
+          margin: 0,
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from(clone)
+        .toCanvas()
+        .get('canvas');
+
+      if (!pdf) {
+        const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (JsPdfCtor) {
+          pdf = new JsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        } else {
+          const seed = document.createElement('div');
+          seed.style.cssText = 'width:10px;height:10px;background:#ffffff;';
+          pdf = await window.html2pdf()
+            .set({
+              margin: 0,
+              html2canvas: { scale: 1, logging: false, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            })
+            .from(seed)
+            .toPdf()
+            .get('pdf');
+          while (pdf.internal.getNumberOfPages() > 1) {
+            pdf.deletePage(pdf.internal.getNumberOfPages());
+          }
+        }
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(0, 0, pw, ph, 'F');
+      } else {
+        pdf.addPage('a4', 'portrait');
+      }
+
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      let drawW = pageW;
+      let drawH = (canvas.height * pageW) / canvas.width;
+      let drawX = 0;
+
+      if (drawH > pageH) {
+        const ratio = pageH / drawH;
+        drawH = pageH;
+        drawW = pageW * ratio;
+        drawX = (pageW - drawW) / 2;
+      }
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      pdf.addImage(imgData, 'JPEG', drawX, 0, drawW, drawH, undefined, 'FAST');
+    }
+
+    pdf.save(filename);
+    showToast(`Saved ${filename}!`, 'success', 3500);
   } catch (err) {
     console.error('PDF export error:', err);
     showToast('Direct download error, opening system print...', 'warning');
@@ -880,6 +986,10 @@ function bindEvents() {
     if (state.selectedProduct) {
       clearProductAICache(state.selectedProduct.name);
       state.activeSpecs = generateDefaultSpecs(state.selectedProduct);
+      DOM.modalProductName.textContent = state.selectedProduct.name;
+      DOM.modalProductLot.textContent = `LOT: ${state.activeSpecs.lotNumber}`;
+      if (DOM.selectedProductNameText) DOM.selectedProductNameText.textContent = state.selectedProduct.name;
+      if (DOM.selectedProductLotText) DOM.selectedProductLotText.textContent = `LOT: ${state.activeSpecs.lotNumber}`;
       openDrawer();
       renderCoaDocument();
       renderGuideDocument();
