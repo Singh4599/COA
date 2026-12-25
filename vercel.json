@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/pdf/:slug",
+      "destination": "/api/coa?slug=:slug"
+    }
+  ]
+}
